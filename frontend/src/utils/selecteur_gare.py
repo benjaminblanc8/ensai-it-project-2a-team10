@@ -9,6 +9,7 @@ from typing import Literal
 from urllib.parse import quote
 
 import streamlit as st
+
 from utils.api_client import api_client
 from utils.endpoints import chemin
 

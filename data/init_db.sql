@@ -50,11 +50,11 @@ CREATE TABLE IF NOT EXISTS Reservation (
 
 -- Gares (id_gare_sncf : identifiants Navitia/SNCF réels)
 INSERT INTO Gare (nom, ville, id_gare_sncf) VALUES
-    ('Gare de Lyon',          'Paris',    'stop_area:SNCF:87686006'),
-    ('Lyon Part-Dieu',        'Lyon',     'stop_area:SNCF:87723197'),
-    ('Marseille Saint-Charles','Marseille','stop_area:SNCF:87751008'),
-    ('Bordeaux Saint-Jean',   'Bordeaux', 'stop_area:SNCF:87581009'),
-    ('Strasbourg',            'Strasbourg','stop_area:SNCF:87212027')
+	('Gare de Lyon (Paris)',                'Paris',     'stop_area:IDFM:73626'),
+    ('Lyon Part-Dieu (Lyon)',               'Lyon',      'stop_area:SNC:FR::LMU:6af3bc70-cb0a-11e8-8bfa-f784c1c7c611:'),
+    ('Marseille Saint-Charles (Marseille) ','Marseille', 'stop_area:SNC:FR::LMU:8d630b30-cb0a-11e8-8bfa-f784c1c7c611:'),
+    ('Bordeaux Saint-Jean (Bordeaux)',      'Bordeaux',  'stop_area:SNC:FR::LMU:730a5a90-cb0a-11e8-8bfa-f784c1c7c611:'),
+    ('Strasbourg (Strasbourg)',             'Strasbourg','stop_area:SNC:FR::LMU:6a30e1a0-cb0a-11e8-8bfa-f784c1c7c611:')
 ON CONFLICT DO NOTHING;
 
 -- Utilisateurs
