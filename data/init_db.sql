@@ -50,7 +50,7 @@ CREATE TABLE IF NOT EXISTS Reservation (
 
 -- Gares (id_gare_sncf : identifiants Navitia/SNCF réels)
 INSERT INTO Gare (nom, ville, id_gare_sncf) VALUES
-    ('Paris Gare de Lyon',    'Paris',    'stop_area:SNCF:87686006'),
+    ('Gare de Lyon',          'Paris',    'stop_area:SNCF:87686006'),
     ('Lyon Part-Dieu',        'Lyon',     'stop_area:SNCF:87723197'),
     ('Marseille Saint-Charles','Marseille','stop_area:SNCF:87751008'),
     ('Bordeaux Saint-Jean',   'Bordeaux', 'stop_area:SNCF:87581009'),
