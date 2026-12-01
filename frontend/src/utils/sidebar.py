@@ -1,4 +1,5 @@
 import streamlit as st
+
 from utils.auth_guard import LEVELS, niveau_effectif
 
 SESSION_KEYS = ("access_token", "pseudo", "niveau", "resultats_trajets")
@@ -13,7 +14,7 @@ def render_sidebar():
     """Menu latéral qui n'affiche que les pages autorisées pour le rôle."""
     niveau = niveau_effectif()
     with st.sidebar:
-        st.header("🚆 Billets de train")
+        st.header("🚆 Trajecto")
 
         # La recherche de trajets est publique
         st.page_link("pages/recherche_trajets.py", label="Rechercher un trajet")

@@ -6,7 +6,7 @@ from utils.page_setup import setup_page
 
 logger = setup_page("home", "Connexion", public=True)
 
-st.title("🚆 Billets de train")
+st.title("🚆 Trajecto")
 st.write("Recherche un trajet, réserve ta place et gère tes réservations.")
 
 with st.expander("Diagnostic de l'API"):
@@ -25,7 +25,9 @@ with tab_login:
 
     if envoyer:
         # OAuth2PasswordRequestForm attend des données de formulaire (pas du JSON)
-        res = api_client.post(chemin("connexion", "/"), data={"username": pseudo, "password": mdp})
+        res = api_client.post(
+            chemin("connexion", "/"), data={"username": pseudo, "password": mdp}
+        )
 
         if res["status_code"] != 200:
             st.error(message_erreur(res))
@@ -45,17 +47,32 @@ with tab_login:
                 st.session_state["pseudo"] = me["data"].get("pseudo", pseudo)
                 donnees = me["data"]
                 brut = next(
-                    (donnees[k] for k in ("niveau", "habilitation", "niveau_habilitation", "role") if k in donnees),
+                    (
+                        donnees[k]
+                        for k in (
+                            "niveau",
+                            "habilitation",
+                            "niveau_habilitation",
+                            "role",
+                        )
+                        if k in donnees
+                    ),
                     None,
                 )
                 # "NiveauHabilitation.ADMIN" -> "ADMIN" ; valeur inconnue -> "INCONNU"
                 niveau = str(getattr(brut, "name", brut)).split(".")[-1].upper()
-                st.session_state["niveau"] = niveau if niveau in ("CLIENT", "COLLAB", "ADMIN") else "INCONNU"
-                logger.info(f"Niveau détecté : {st.session_state['niveau']} (brut : {brut})")
+                st.session_state["niveau"] = (
+                    niveau if niveau in ("CLIENT", "COLLAB", "ADMIN") else "INCONNU"
+                )
+                logger.info(
+                    f"Niveau détecté : {st.session_state['niveau']} (brut : {brut})"
+                )
             else:
                 # Le JWT ne contient que l'id et l'expiration : sans route /me le rôle est inconnu
                 st.session_state["niveau"] = "INCONNU"
-                logger.warning("Route « utilisateur courant » indisponible : rôle inconnu")
+                logger.warning(
+                    "Route « utilisateur courant » indisponible : rôle inconnu"
+                )
 
             logger.info("Connexion réussie")
             st.switch_page("pages/menu.py")
@@ -68,7 +85,9 @@ with tab_signup:
 
     if creer:
         corps = {"pseudo": pseudo_new, "mdp": mdp_new}
-        res = api_client.post(chemin("inscription", "/"), json=corps)  # POST /inscription/
+        res = api_client.post(
+            chemin("inscription", "/"), json=corps
+        )  # POST /inscription/
         if res["status_code"] in (404, 405):  # ancienne route POST /utilisateur(s)/
             res = api_client.post(chemin("utilisateurs", "/"), json=corps)
         afficher_resultat(res, "Compte créé (niveau CLIENT), tu peux te connecter.")
